@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Community{% endblock %} · Mainstep demo</title>
+<style>
+  :root{--ink:#1e2430;--muted:#6b7480;--line:#e7e3da;--bg:#faf7f1;--amber:#e8a23d;--amber-d:#c9861f;--card:#fff;--green:#2f855a}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:860px;margin:0 auto;padding:0 20px}
+  header.site{background:#fff;border-bottom:1px solid var(--line)}
+  header.site .wrap{display:flex;align-items:center;gap:22px;height:58px}
+  .brand{font-weight:800;font-size:20px;color:var(--amber-d);letter-spacing:-.02em}
+  nav a{color:var(--muted);font-weight:600;font-size:14px}
+  nav a.on,nav a:hover{color:var(--ink)}
+  .tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--amber-d);background:#fbf1dc;padding:2px 8px;border-radius:999px}
+  .verified{color:var(--green);font-weight:700;font-size:12px}
+  h1{font-size:24px;letter-spacing:-.02em;margin:26px 0 4px}
+  .sub{color:var(--muted);margin:0 0 20px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+  .card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
+  .meta{color:var(--muted);font-size:13px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .react{color:var(--muted);font-size:13px;display:flex;gap:16px;margin-top:10px}
+  .react b{color:var(--ink)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+  .chip{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:var(--muted)}
+  .chip.on{background:var(--amber);border-color:var(--amber);color:#fff;font-weight:600}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .rate{font-weight:800;font-size:18px}
+  .btn{display:inline-block;background:var(--amber);color:#fff;font-weight:700;border:0;border-radius:9px;padding:10px 16px;cursor:pointer;font-size:14px}
+  .btn:hover{background:var(--amber-d)}
+  input,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;margin:6px 0}
+  .flash{background:#e9f7ef;border:1px solid #bfe6cd;color:var(--green);padding:10px 14px;border-radius:9px;margin:14px 0;font-weight:600}
+  .foot{color:var(--muted);font-size:12px;text-align:center;padding:30px 0}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="{% url 'threads' %}">Mainstep</a>
+  <nav style="display:flex;gap:18px">
+    <a href="{% url 'threads' %}" class="{% if request.resolver_match.url_name == 'threads' %}on{% endif %}">Community</a>
+    <a href="{% url 'advisors' %}" class="{% if 'advisor' in request.resolver_match.url_name %}on{% endif %}">Advisors</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  {% if messages %}{% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}{% endif %}
+  {% block content %}{% endblock %}
+</main>
+
+<div class="foot">Demo build · pseudonymous identity (handle + byline; real name never shown) · passwordless magic-link (stubbed) · Django 6 + SQLite</div>
+</body>
+</html>

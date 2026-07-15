@@ -1,0 +1,2 @@
+Django>=5.0
+# Production would add: psycopg[binary] (Postgres), gunicorn, whitenoise

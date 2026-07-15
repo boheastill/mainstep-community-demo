@@ -1,0 +1,33 @@
+{% extends "community/base.html" %}
+{% block title %}Community{% endblock %}
+{% block content %}
+  <h1>Community</h1>
+  <p class="sub">Ask real operators. Answers you can trust — from people who've run the place.</p>
+
+  <div class="chips">
+    <a class="chip {% if not active %}on{% endif %}" href="{% url 'threads' %}">All</a>
+    {% for g in groups %}
+      <a class="chip {% if active == g.slug %}on{% endif %}" href="?group={{ g.slug }}">{{ g.name }}</a>
+    {% endfor %}
+  </div>
+
+  {% for t in threads %}
+    <div class="card">
+      <div class="meta"><span class="tag">{{ t.group.name }}</span></div>
+      <h3>{{ t.title }}</h3>
+      <p style="margin:.4em 0;color:#3b4351">{{ t.body }}</p>
+      <div class="meta">
+        <span>@{{ t.author.handle }}</span><span>·</span>
+        <span>{{ t.author.business_type }}</span>
+        {% if t.author.verified %}<span class="verified">✓ verified</span>{% endif %}
+      </div>
+      <div class="react">
+        <span>▲ <b>{{ t.upvotes }}</b> upvotes</span>
+        <span>💡 <b>{{ t.lightbulbs }}</b> insightful</span>
+        <span>💬 <b>{{ t.comment_count }}</b> replies</span>
+      </div>
+    </div>
+  {% empty %}
+    <div class="card">No threads in this group yet.</div>
+  {% endfor %}
+{% endblock %}

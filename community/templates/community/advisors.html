@@ -1,0 +1,31 @@
+{% extends "community/base.html" %}
+{% block title %}Advisors{% endblock %}
+{% block content %}
+  <h1>Advisors</h1>
+  <p class="sub">Book a 1:1 call with an experienced operator. They set their own rate.</p>
+
+  <div class="chips">
+    <a class="chip {% if not specialty %}on{% endif %}" href="{% url 'advisors' %}">All specialties</a>
+    {% for s in specialties %}
+      <a class="chip {% if specialty == s %}on{% endif %}" href="?specialty={{ s }}">{{ s }}</a>
+    {% endfor %}
+  </div>
+
+  <div class="grid">
+    {% for a in advisors %}
+      <a class="card" href="{% url 'advisor_detail' a.pk %}">
+        <div class="meta">
+          <span>@{{ a.member.handle }}</span>
+          {% if a.member.verified %}<span class="verified">✓ verified</span>{% endif %}
+        </div>
+        <h3>{{ a.headline }}</h3>
+        <div class="meta">{{ a.member.business_type }} · {{ a.member.location }}</div>
+        <div class="chips">{% for s in a.specialty_list %}<span class="chip">{{ s }}</span>{% endfor %}</div>
+        <div class="meta" style="justify-content:space-between">
+          <span class="rate">${{ a.rate_per_call }}<span style="font-weight:400;color:var(--muted)">/call</span></span>
+          <span>★ {{ a.rating }} · {% if a.available %}<span class="verified">available</span>{% else %}<span style="color:var(--muted)">waitlist</span>{% endif %}</span>
+        </div>
+      </a>
+    {% endfor %}
+  </div>
+{% endblock %}

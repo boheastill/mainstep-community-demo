@@ -1,0 +1,29 @@
+{% extends "community/base.html" %}
+{% block title %}{{ advisor.member.handle }}{% endblock %}
+{% block content %}
+  <p class="sub" style="margin-top:22px"><a href="{% url 'advisors' %}" style="color:var(--muted)">← Advisors</a></p>
+  <div class="card">
+    <div class="meta">
+      <span>@{{ advisor.member.handle }}</span>
+      {% if advisor.member.verified %}<span class="verified">✓ verified</span>{% endif %}
+    </div>
+    <h1 style="margin:.2em 0">{{ advisor.headline }}</h1>
+    <div class="meta">{{ advisor.member.business_type }} · {{ advisor.member.location }} · ★ {{ advisor.rating }}</div>
+    <div class="chips">{% for s in advisor.specialty_list %}<span class="chip">{{ s }}</span>{% endfor %}</div>
+    <p style="color:#3b4351">{{ advisor.bio }}</p>
+    <div class="rate">${{ advisor.rate_per_call }}<span style="font-weight:400;color:var(--muted)">/call · first call includes a credit</span></div>
+  </div>
+
+  <div class="card">
+    <h3>Request a call</h3>
+    {% if advisor.available %}
+      <form method="post">{% csrf_token %}
+        <input name="handle" placeholder="your handle (e.g. freshbake)">
+        <textarea name="note" rows="3" placeholder="What do you want to cover?"></textarea>
+        <button class="btn" type="submit">Request a call</button>
+      </form>
+    {% else %}
+      <p class="meta">This advisor is on a waitlist right now — join the waitlist and we'll notify you.</p>
+    {% endif %}
+  </div>
+{% endblock %}
