@@ -70,3 +70,7 @@ The pieces a production version adds, and where I'd put them:
 ## License
 
 MIT — see `LICENSE`.
+
+---
+
+**Author**: [Bohea](https://boheastill.com) — independent industrial software engineer (Shenzhen). Operator HMIs · device integration · machine data into your customer's ERP. More runnable demos & engineering notes on the site.
