@@ -73,4 +73,4 @@ MIT — see `LICENSE`.
 
 ---
 
-**Author**: [Bohea](https://boheastill.com) — independent industrial software engineer (Shenzhen). Operator HMIs · device integration · machine data into your customer's ERP. More runnable demos & engineering notes on the site.
+**Taking a Django / Python web product or AI-generated MVP to production?** I take on fixed-scope backend slices, production hardening, and integrations → **[hi@boheastill.com](mailto:hi@boheastill.com)** · **[boheastill.com](https://boheastill.com/?r=gh-mainstep)**
